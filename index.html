@@ -5,325 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Click Himself - Developer Portfolio</title>
 <meta name="description" content="Portfolio of Click Himself, a full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js and HTML5 Canvas.">
+<meta name="theme-color" content="#0b0d13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Click Himself - Developer Portfolio">
+<meta property="og:description" content="Full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js and HTML5 Canvas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zixygit.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --bg: #0b0d13;
-    --surface: #131724;
-    --surface-2: #1a2032;
-    --line: #252c3e;
-    --text: #eef0f6;
-    --muted: #98a1b6;
-    --accent: #6c8cff;
-    --accent-2: #a17dff;
-    --accent-soft: rgba(108, 140, 255, .14);
-    --glow-a: rgba(108, 140, 255, .30);
-    --glow-b: rgba(161, 125, 255, .20);
-    --grid: rgba(255, 255, 255, .045);
-    --code-bg: #0f1322;
-    --t-key: #c4a5ff;
-    --t-prop: #8ab4ff;
-    --t-str: #7ee7a1;
-    --t-num: #ffb86b;
-    --t-punc: #7f8aa6;
-    --ink-on-accent: #ffffff;
-    --shadow: 0 24px 60px -28px rgba(0, 0, 0, .8);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --surface-2: #eef1f7;
-      --line: #dde2ec;
-      --text: #151823;
-      --muted: #5b6274;
-      --accent: #2f5bea;
-      --accent-2: #7c4dff;
-      --accent-soft: rgba(47, 91, 234, .10);
-      --glow-a: rgba(47, 91, 234, .16);
-      --glow-b: rgba(124, 77, 255, .12);
-      --grid: rgba(23, 34, 74, .055);
-      --code-bg: #ffffff;
-      --t-key: #7c3aed;
-      --t-prop: #2f5bea;
-      --t-str: #0f7b45;
-      --t-num: #b45309;
-      --t-punc: #667085;
-      --ink-on-accent: #ffffff;
-      --shadow: 0 24px 50px -30px rgba(32, 52, 120, .35);
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; display: block; }
-  svg.i { width: 18px; height: 18px; flex: none; }
-  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  section { scroll-margin-top: 68px; }
-
-  /* ---------- nav ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.2px; color: var(--text); font-size: 16px; }
-  .brand:hover { text-decoration: none; }
-  .brand img { width: 28px; height: 28px; border-radius: 8px; }
-  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; }
-  .nav-links a { position: relative; color: var(--muted); font-weight: 500; transition: color .15s ease; }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-  .nav-links a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
-    border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
-  }
-  .nav-links a:hover::after { transform: scaleX(1); }
-  .nav-links a.nav-cta {
-    color: var(--ink-on-accent); background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    padding: 7px 14px; border-radius: 9px; box-shadow: 0 6px 18px -8px var(--accent);
-  }
-  .nav-links a.nav-cta::after { display: none; }
-
-  /* ---------- hero ---------- */
-  header.hero { position: relative; overflow: hidden; padding: 84px 0 72px; }
-  header.hero::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(52% 60% at 84% 14%, var(--glow-a), transparent 70%),
-      radial-gradient(42% 52% at 4% 88%, var(--glow-b), transparent 70%);
-  }
-  header.hero::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 54px 54px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 55% 35%, #000 25%, transparent 78%);
-    mask-image: radial-gradient(ellipse 70% 65% at 55% 35%, #000 25%, transparent 78%);
-  }
-  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.16fr .84fr; gap: 44px; align-items: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--accent); background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    font-size: 13px; font-weight: 600; letter-spacing: .3px;
-    padding: 5px 13px 5px 11px; border-radius: 999px; margin-bottom: 20px;
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
-  .hero h1 { font-size: clamp(36px, 4.7vw, 56px); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
-  .hero h1 .grad {
-    background: linear-gradient(100deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero p.lead { color: var(--muted); font-size: 18px; max-width: 560px; margin-top: 20px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 19px; border-radius: 11px;
-    font-weight: 600; font-size: 15px; border: 1px solid var(--line);
-    color: var(--text); background: var(--surface);
-    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-  }
-  .btn:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); transform: translateY(-1px); }
-  .btn.primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    border-color: transparent; color: var(--ink-on-accent);
-    box-shadow: 0 12px 28px -12px var(--accent);
-  }
-  .btn.primary:hover { box-shadow: 0 16px 34px -12px var(--accent); border-color: transparent; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
-  .stat {
-    background: color-mix(in srgb, var(--surface) 78%, transparent);
-    border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
-  }
-  .stat b { display: block; font-size: 24px; letter-spacing: -.02em; line-height: 1.15; color: var(--text); }
-  .stat span { color: var(--muted); font-size: 13px; }
-
-  /* code card */
-  .code-wrap { position: relative; }
-  .code-wrap::before {
-    content: ""; position: absolute; inset: -14% -8%; z-index: 0; pointer-events: none;
-    background: radial-gradient(closest-side, var(--glow-a), transparent 75%);
-    filter: blur(18px);
-  }
-  .code-card {
-    position: relative; z-index: 1; overflow: hidden;
-    background: var(--code-bg); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: var(--shadow);
-  }
-  .code-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 65%, transparent); }
-  .code-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-  .code-bar i:nth-child(1) { background: #ff6b6b; }
-  .code-bar i:nth-child(2) { background: #f7b955; }
-  .code-bar i:nth-child(3) { background: #4ade80; }
-  .code-bar em { font-style: normal; margin-left: 8px; font-size: 12px; color: var(--muted); font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
-  .code-card pre {
-    margin: 0; padding: 20px 22px; overflow-x: auto;
-    font-family: "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
-    font-size: 13.5px; line-height: 1.8; color: var(--t-punc);
-  }
-  .code-card .k { color: var(--t-key); }
-  .code-card .p { color: var(--t-prop); }
-  .code-card .s { color: var(--t-str); }
-  .code-card .n { color: var(--t-num); }
-  .code-card .caret { display: inline-block; width: 8px; height: 15px; margin-left: 4px; vertical-align: -2px; background: var(--accent); animation: blink 1.15s steps(2, start) infinite; }
-  @keyframes blink { to { visibility: hidden; } }
-
-  /* ---------- sections ---------- */
-  section { padding: 78px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 34px; max-width: 620px; }
-  .kicker { color: var(--accent); font-size: 12.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
-  .sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; margin-top: 6px; }
-  .sec-head p { color: var(--muted); margin-top: 8px; }
-
-  .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
-  .about-grid p { color: var(--muted); margin-bottom: 14px; }
-  .about-grid p strong { color: var(--text); font-weight: 600; }
-  .skill-box {
-    position: relative; overflow: hidden;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 55%);
-    border: 1px solid var(--line); border-radius: 18px; padding: 24px;
-  }
-  .skill-box h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-bottom: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-    background: color-mix(in srgb, var(--surface-2) 80%, transparent); color: var(--text);
-    border: 1px solid var(--line); transition: border-color .15s ease, color .15s ease;
-  }
-  .chip:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); color: var(--accent); }
-
-  /* ---------- projects ---------- */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .card {
-    display: flex; flex-direction: column; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-    box-shadow: var(--shadow);
-  }
-  .cover-wrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: #0f1220; }
-  .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-  .card:hover .cover { transform: scale(1.045); }
-  .card-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
-  .card .role {
-    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
-    font-size: 11.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .9px;
-    background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-  }
-  .card h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.25; }
-  .card .desc { color: var(--muted); margin: 10px 0 16px; }
-  .card ul { list-style: none; margin-bottom: 18px; }
-  .card li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14.5px; margin-bottom: 7px; }
-  .card li::before {
-    content: ""; position: absolute; left: 2px; top: .58em; width: 6px; height: 6px; border-radius: 2px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-  .card .tag {
-    font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px;
-    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
-  }
-  .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-  .card .links a {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
-    transition: border-color .15s ease, transform .15s ease;
-  }
-  .card .links a:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); transform: translateY(-1px); }
-  .card .links a.solid {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    border-color: transparent; color: var(--ink-on-accent);
-    box-shadow: 0 10px 22px -12px var(--accent);
-  }
-
-  .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.02fr 1fr; }
-  .card.featured .cover-wrap { display: flex; align-items: center; border-bottom: 0; border-right: 1px solid var(--line); background: radial-gradient(85% 85% at 50% 45%, #182142, #0b0f1c 78%); }
-  .card.featured .cover { height: auto; padding: 18px; object-fit: contain; border-radius: 14px; }
-  .card.featured .card-body { padding: 34px 36px; }
-  .card.featured h3 { font-size: clamp(24px, 2.6vw, 30px); }
-  .card.featured .desc { font-size: 16px; }
-
-  /* ---------- contact ---------- */
-  .contact-box {
-    position: relative; overflow: hidden;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-    background:
-      radial-gradient(60% 160% at 100% 0%, var(--glow-a), transparent 60%),
-      linear-gradient(150deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface) 55%);
-    border: 1px solid var(--line); border-radius: 24px; padding: 40px 42px;
-  }
-  .contact-box h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.02em; }
-  .contact-box p { color: var(--muted); margin-top: 6px; }
-  .contact-box .hero-actions { margin: 0; }
-
-  footer { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--muted); font-size: 13.5px; }
-  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  footer .foot-brand { display: inline-flex; align-items: center; gap: 8px; }
-  footer img { width: 20px; height: 20px; border-radius: 6px; }
-
-  @media (max-width: 920px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-    .code-wrap { max-width: 560px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .card.featured { grid-template-columns: 1fr; }
-    .card.featured .cover-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
-    .card.featured .cover { padding: 10px; }
-  }
-  @media (max-width: 760px) {
-    .projects, .about-grid { grid-template-columns: 1fr; }
-    .nav-links { gap: 16px; font-size: 13px; }
-    .nav-links a:not(.nav-cta) { display: none; }
-    header.hero { padding: 56px 0 52px; }
-    section { padding: 56px 0; }
-    .card.featured .card-body { padding: 26px; }
-    .contact-box { padding: 30px 24px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
-  }
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28">Click Himself</a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#contact" data-nav="contact">Contact</a>
       <a class="nav-cta" href="resume-public.html">Resume</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow"><span class="dot"></span>Full-Stack Developer</div>
-        <h1>I build complete products from <span class="grad">idea to release.</span></h1>
-        <p class="lead">Self-taught developer working with JavaScript, React, Node.js and the browser. I make Discord tools, web apps and games that people can open and use right away.</p>
-        <div class="hero-actions">
+        <div class="eyebrow hero-up" style="--d:0ms"><span class="dot"></span>Full-Stack Developer</div>
+        <h1 class="hero-up" style="--d:80ms">I build complete products from <span class="grad">idea to release.</span></h1>
+        <p class="lead hero-up" style="--d:160ms">Self-taught developer working with JavaScript, React, Node.js and the browser. I make Discord tools, web apps and games that people can open and use right away.</p>
+        <div class="hero-actions hero-up" style="--d:240ms">
           <a class="btn primary" href="#projects">View my work
             <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </a>
@@ -336,42 +50,53 @@
         </div>
       </div>
 
-      <div class="code-wrap" aria-hidden="true">
+      <div class="code-wrap hero-up" style="--d:220ms" aria-hidden="true">
         <div class="code-card">
           <div class="code-bar"><i></i><i></i><i></i><em>developer.js</em></div>
-<pre><code><span class="k">const</span> developer = {
+<pre><code id="code-target"><span class="k">const</span> developer = {
   <span class="p">name</span>: <span class="s">"Click Himself"</span>,
   <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
   <span class="p">stack</span>: [<span class="s">"JS"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>],
   <span class="p">also</span>: [<span class="s">"Canvas"</span>, <span class="s">"Electron"</span>, <span class="s">"Tauri"</span>],
   <span class="p">ships</span>: <span class="n">true</span>
-};<span class="caret"></span></code></pre>
+};<span class="caret" id="code-caret"></span></code></pre>
         </div>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat"><b>4</b><span>public projects</span></div>
-      <div class="stat"><b>2</b><span>live web demos</span></div>
-      <div class="stat"><b>6</b><span>open-source stars</span></div>
-      <div class="stat"><b>3</b><span>platforms: web, desktop, mobile</span></div>
+      <div class="stat hero-up" style="--d:320ms"><b data-count="4">4</b><span>public projects</span></div>
+      <div class="stat hero-up" style="--d:380ms"><b data-count="2">2</b><span>live web demos</span></div>
+      <div class="stat hero-up" style="--d:440ms"><b data-count="6">6</b><span>open-source stars</span></div>
+      <div class="stat hero-up" style="--d:500ms"><b data-count="3">3</b><span>platforms: web, desktop, mobile</span></div>
     </div>
   </div>
 </header>
 
+<div class="ticker" aria-label="Tools and skills I use">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span class="ticker-item">JavaScript</span><span class="ticker-item">React 18</span><span class="ticker-item">Node.js</span><span class="ticker-item">Express</span><span class="ticker-item">SQLite</span><span class="ticker-item">HTML5 Canvas</span><span class="ticker-item">Electron</span><span class="ticker-item">Tauri</span><span class="ticker-item">Vite</span><span class="ticker-item">Discord API</span><span class="ticker-item">OAuth2</span><span class="ticker-item">Git</span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item">JavaScript</span><span class="ticker-item">React 18</span><span class="ticker-item">Node.js</span><span class="ticker-item">Express</span><span class="ticker-item">SQLite</span><span class="ticker-item">HTML5 Canvas</span><span class="ticker-item">Electron</span><span class="ticker-item">Tauri</span><span class="ticker-item">Vite</span><span class="ticker-item">Discord API</span><span class="ticker-item">OAuth2</span><span class="ticker-item">Git</span>
+    </div>
+  </div>
+</div>
+
 <section id="about">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="kicker">About</div>
       <h2>About me</h2>
     </div>
     <div class="about-grid">
-      <div>
+      <div class="reveal">
         <p>I am <strong>Click Himself</strong>, a 19-year-old developer with an interest in almost every field of work. I learn by building real things and putting them online.</p>
         <p>My work covers three areas: <strong>Discord tools</strong> such as the EazyBotz control panel, <strong>web apps</strong> like Bookmark Manager, and <strong>games</strong> like Blob Knight. I like to keep my code light: few dependencies, clear structure, and careful handling of errors and security.</p>
         <p>I work with the Discord API, OAuth2 login, SQLite databases, encrypted tokens, React hooks, HTML5 Canvas and desktop apps with Electron and Tauri.</p>
       </div>
-      <div class="skill-box">
+      <div class="skill-box reveal" style="--i:1">
         <h3>Skills</h3>
         <div class="chips">
           <span class="chip">JavaScript</span>
@@ -396,7 +121,7 @@
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="kicker">Work</div>
       <h2>Projects</h2>
       <p>Each project below is public on GitHub. Two of them have live demos you can open now.</p>
@@ -404,7 +129,7 @@
 
     <div class="projects">
 
-      <article class="card featured">
+      <article class="card featured reveal" style="--i:0">
         <div class="cover-wrap">
           <img class="cover" src="assets/eazybotz.svg" alt="Illustration of the EazyBotz control panel dashboard" width="800" height="500">
         </div>
@@ -432,7 +157,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card reveal" style="--i:0">
         <div class="cover-wrap">
           <img class="cover" src="assets/blob-knight.svg" alt="Illustration of the Blob Knight game: a blue slime knight with sword and shield facing dark enemies" width="800" height="500" loading="lazy">
         </div>
@@ -462,7 +187,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card reveal" style="--i:1">
         <div class="cover-wrap">
           <img class="cover" src="assets/bookmark-manager.svg" alt="Illustration of the Bookmark Manager app with bookmark cards and a search bar" width="800" height="500" loading="lazy">
         </div>
@@ -492,7 +217,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card reveal" style="--i:0">
         <div class="cover-wrap">
           <img class="cover" src="assets/gatekeeper.svg" alt="Illustration of a shield with a padlock over document pages" width="800" height="500" loading="lazy">
         </div>
@@ -524,7 +249,7 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact-box">
+    <div class="contact-box reveal">
       <div>
         <div class="kicker">Contact</div>
         <h2>Let's work together</h2>
@@ -549,5 +274,10 @@
   </div>
 </footer>
 
+<a class="to-top" id="to-top" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+</a>
+
+<script src="assets/app.js" defer></script>
 </body>
 </html>
