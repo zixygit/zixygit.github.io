@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click Himself - Developer Portfolio</title>
+<style>
+  :root {
+    --bg: #0e1015;
+    --surface: #161922;
+    --surface-2: #1c202b;
+    --line: #262b38;
+    --text: #e7e9ee;
+    --muted: #9aa1b2;
+    --accent: #6c8cff;
+    --accent-soft: rgba(108, 140, 255, .14);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --line: #dfe3ec;
+      --text: #16181d;
+      --muted: #5a6170;
+      --accent: #2f5bea;
+      --accent-soft: rgba(47, 91, 234, .10);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-weight: 700; letter-spacing: -.2px; color: var(--text); }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  header.hero { padding: 90px 0 70px; }
+  .eyebrow { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .4px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -1.5px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.lead { color: var(--muted); font-size: 18px; max-width: 620px; margin-top: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 9px;
+    font-weight: 600; font-size: 15px; border: 1px solid var(--line);
+    color: var(--text); background: var(--surface);
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 46px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.5px; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+
+  section { padding: 60px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 30px; }
+  .sec-head h2 { font-size: 28px; letter-spacing: -.6px; }
+  .sec-head p { color: var(--muted); margin-top: 6px; max-width: 560px; }
+
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
+  .about-grid p { color: var(--muted); margin-bottom: 14px; }
+  .about-grid p strong { color: var(--text); font-weight: 600; }
+  .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .skill-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 5px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--text); border: 1px solid var(--line);
+  }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px; display: flex; flex-direction: column;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card.featured { grid-column: 1 / -1; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .card h3 { font-size: 21px; letter-spacing: -.3px; }
+  .card .role { font-size: 12.5px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+  .card p.desc { color: var(--muted); margin-bottom: 16px; }
+  .card ul { list-style: none; margin-bottom: 18px; }
+  .card li { position: relative; padding-left: 16px; color: var(--muted); font-size: 14.5px; margin-bottom: 6px; }
+  .card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .card .tag {
+    font-size: 12px; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+  }
+  .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .card .links a {
+    font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+  }
+  .card .links a:hover { border-color: var(--accent); text-decoration: none; }
+  .card .links a.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .contact-box h2 { font-size: 24px; letter-spacing: -.4px; }
+  .contact-box p { color: var(--muted); margin-top: 4px; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  @media (max-width: 760px) {
+    .projects, .about-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; font-size: 13px; }
+    header.hero { padding: 60px 0 50px; }
+    section { padding: 46px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Click Himself</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="resume-public.html">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Software Developer</div>
+    <h1>I build complete products<br>from <span>idea to release.</span></h1>
+    <p class="lead">Self-taught developer working with JavaScript, React, Node.js and the browser. I make Discord tools, web apps and games that people can open and use right away.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="https://github.com/zixygit" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="resume-public.html">Resume</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>public projects</span></div>
+      <div class="stat"><b>2</b><span>live web demos</span></div>
+      <div class="stat"><b>6</b><span>open-source stars</span></div>
+      <div class="stat"><b>3</b><span>platforms: web, desktop, mobile</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>About me</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I am <strong>Click Himself</strong>, a 19-year-old developer with an interest in almost every field of work. I learn by building real things and putting them online.</p>
+        <p>My work covers three areas: <strong>Discord tools</strong> such as the EazyBotz control panel, <strong>web apps</strong> like Bookmark Manager, and <strong>games</strong> like Blob Knight. I like to keep my code light: few dependencies, clear structure, and careful handling of errors and security.</p>
+        <p>I work with the Discord API, OAuth2 login, SQLite databases, encrypted tokens, React hooks, HTML5 Canvas and desktop apps with Electron and Tauri.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Skills</h3>
+        <div class="chips">
+          <span class="chip">JavaScript</span>
+          <span class="chip">React 18</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">Canvas</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">Vite</span>
+          <span class="chip">Electron</span>
+          <span class="chip">Tauri</span>
+          <span class="chip">Discord API</span>
+          <span class="chip">OAuth2</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Each project below is public on GitHub. Two of them have live demos you can open now.</p>
+    </div>
+
+    <div class="projects">
+
+      <article class="card featured">
+        <div class="card-top">
+          <div>
+            <div class="role">Web App &amp; Desktop App</div>
+            <h3>EazyBotz - Discord Bot Control Panel</h3>
+          </div>
+          <div class="tags" style="margin:0">
+            <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Electron</span>
+          </div>
+        </div>
+        <p class="desc">Paste your Discord bot token, and a full control panel opens. Manage servers, moderation, messages, schedules, tickets and more from one dashboard, with no code.</p>
+        <ul>
+          <li>Multi-user Discord OAuth2 login with server-side checks for server owner or "Manage Server" permission.</li>
+          <li>Tokens encrypted at rest with AES-256-GCM; the bot token never reaches the browser.</li>
+          <li>Rate limiting, 429 retry with backoff, audit log, live logs and a one-click server setup wizard with blueprints.</li>
+          <li>Same code runs as a web panel and as an Electron desktop app.</li>
+        </ul>
+        <div class="links">
+          <a class="solid" href="https://github.com/zixygit/EazyBotz" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="role">Browser Game</div>
+            <h3>Blob Knight</h3>
+          </div>
+        </div>
+        <p class="desc">A 2D action RPG made with plain JavaScript and HTML5 Canvas. No game engine, no framework. Swing a sword and fire a ranged weapon at the same time.</p>
+        <ul>
+          <li>10 levels, 12 enemy types and 10 bosses.</li>
+          <li>Upgrades, classes, artifacts, New Game+ and daily challenge.</li>
+          <li>Keyboard, gamepad and touch controls; procedural music and sound.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span>
+        </div>
+        <div class="links">
+          <a class="solid" href="https://zixygit.github.io/blob-knight/" target="_blank" rel="noopener">Play now</a>
+          <a href="https://github.com/zixygit/blob-knight" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="role">Web App</div>
+            <h3>Bookmark Manager</h3>
+          </div>
+        </div>
+        <p class="desc">A clean bookmark manager that runs fully in your browser. No login, no backend, no setup. Your bookmarks stay in your browser storage.</p>
+        <ul>
+          <li>Live search, tag filters and duplicate warnings.</li>
+          <li>Delete with 5-second undo, JSON import and export.</li>
+          <li>Dark mode that follows your system, plus a manual toggle.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span>
+        </div>
+        <div class="links">
+          <a class="solid" href="https://zixygit.github.io/bookmark-manager/" target="_blank" rel="noopener">Open demo</a>
+          <a href="https://github.com/zixygit/bookmark-manager" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <div class="role">Legal Pages</div>
+            <h3>Gatekeeper</h3>
+          </div>
+        </div>
+        <p class="desc">Terms of service and privacy policy pages for the Gatekeeper and Killshot Discord bots. Simple, clear HTML pages that explain how the bots handle user data.</p>
+        <ul>
+          <li>Privacy policy and terms of service for two bots.</li>
+          <li>Static HTML, easy to update and host.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">HTML</span><span class="tag">Privacy</span><span class="tag">Terms</span>
+        </div>
+        <div class="links">
+          <a class="solid" href="https://github.com/zixygit/gatekeeper" target="_blank" rel="noopener">View code</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's work together</h2>
+        <p>Send me a message on GitHub or join my Discord server.</p>
+      </div>
+      <div class="hero-actions" style="margin:0">
+        <a class="btn primary" href="https://github.com/zixygit" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://discord.gg/DA52A4Ez5f" target="_blank" rel="noopener">Join my Discord</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Click Himself</span>
+    <span>Built with plain HTML and CSS</span>
+  </div>
+</footer>
+
+</body>
+</html>
