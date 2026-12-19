@@ -3,86 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Click Himself - Full-Stack Developer - Resume</title>
+<title>Click Himself - Resume</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --ink: #1a1d26; --muted: #5b6170; --accent: #2457e6; --line: #d9dde7; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  :root {
+    --ink: #16181d;
+    --muted: #5a6170;
+    --line: #d9dde4;
+    --accent: #2f5bea;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    background: #eef1f6;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
-    font-family: "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 10.3pt;
-    line-height: 1.38;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    padding: 18px 0;
+    background: #eef0f4;
+    font-size: 10.5pt;
+    line-height: 1.45;
   }
   .page {
-    width: 794px;
-    min-height: 1123px;
-    margin: 0 auto;
-    padding: 40px 48px;
-    background: #fff;
-    box-shadow: 0 6px 30px rgba(20, 27, 45, .12);
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 14mm 15mm;
+    background: var(--bg);
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
   }
-
-  header {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 9px;
-    margin-bottom: 11px;
-  }
-  header .mark { flex: 0 0 auto; display: block; border-radius: 12px; width: 54px; height: 54px; }
-  h1 { font-size: 26pt; margin: 0; letter-spacing: -.4px; line-height: 1.1; }
-  .title { color: var(--accent); font-weight: 700; font-size: 11.5pt; margin-top: 3px; }
-  .contact { color: var(--muted); font-size: 8.6pt; margin-top: 4px; }
-  .contact span { white-space: nowrap; }
-  .contact span + span::before { content: "| "; color: #b9bfcc; margin: 0 5px; }
   a { color: var(--accent); text-decoration: none; }
 
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
+  .mark { width: 54px; height: 54px; border-radius: 14px; flex: none; }
+  h1 { font-size: 24pt; letter-spacing: -.5px; line-height: 1.1; }
+  .title { color: var(--accent); font-weight: 600; font-size: 11.5pt; margin-top: 2px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; color: var(--muted); font-size: 9.5pt; }
+  .contact span::before { content: "·"; margin-right: 14px; color: #9fb0ff; }
+  .contact span:first-child::before { content: none; margin: 0; }
+
+  section { margin-bottom: 13px; }
   h2 {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 10.5pt;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 10px 0 6px;
-    padding-bottom: 3px;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 9.5pt; text-transform: uppercase; letter-spacing: 1.4px;
+    color: var(--ink); margin-bottom: 7px; padding-bottom: 3px;
     border-bottom: 1px solid var(--line);
-    break-after: avoid;
   }
-  h2::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); flex: 0 0 auto; }
+  h2::before { content: ""; width: 7px; height: 7px; border-radius: 2px; flex: none; background: var(--accent); }
+  p { color: #2a2e36; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 13px; margin-bottom: 3px; color: #2a2e36; }
+  li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 
-  p { margin: 0 0 4px; }
-  ul { margin: 2px 0 0; padding-left: 15px; }
-  li { margin-bottom: 1.5px; }
-  strong { font-weight: 600; }
+  .skills { display: grid; grid-template-columns: 128px 1fr; gap: 4px 10px; font-size: 9.8pt; }
+  .skills dt { font-weight: 600; color: var(--muted); }
+  .skills dd { color: #2a2e36; }
 
-  .skills { display: grid; grid-template-columns: 74px 1fr; row-gap: 1px; column-gap: 8px; margin: 0; }
-  .skills dt { color: var(--muted); font-weight: 600; font-size: 9pt; }
-  .skills dd { margin: 0; }
-
-  .item { margin-bottom: 6px; break-inside: avoid; }
-  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .item-head h3 { font-size: 10.8pt; margin: 0; font-weight: 700; }
-  .item-sub { color: var(--muted); font-size: 9pt; margin-bottom: 2px; }
-  .meta { color: var(--muted); font-size: 8.6pt; white-space: nowrap; }
-  .tags { color: var(--muted); font-size: 8.7pt; margin-top: 2px; }
+  .item { margin-bottom: 10px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .item-head h3 { font-size: 11pt; }
+  .item-head .meta { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+  .item-sub { font-size: 9.3pt; color: var(--muted); margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 5px; }
   .tag {
-    display: inline-block;
-    border: 1px solid #d2d8e6;
-    background: #f4f7fc;
-    border-radius: 4px;
-    padding: 0 5px;
-    margin-right: 3px;
-    font-size: 8pt;
-    color: #2a3350;
+    font-size: 8.3pt; color: #333a46; background: #eef1f7;
+    padding: 1.5px 7px; border-radius: 10px; border: 1px solid #e0e5ef;
   }
 
   .pdf-btn {
@@ -100,9 +84,24 @@
     .pdf-btn { display: none; }
     body { background: #fff; font-size: 9.5pt; line-height: 1.33; }
     .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
-    @page { size: A4; margin: 11mm 12mm; }
+    a { color: var(--ink); }
+    .print-tip { display: none; }
+    h1 { font-size: 22pt; }
+    .mark { width: 46px; height: 46px; border-radius: 12px; }
+    header { padding-bottom: 8px; margin-bottom: 10px; }
+    section { margin-bottom: 8px; }
+    h2 { margin-bottom: 5px; }
+    .skills { grid-template-columns: 128px 1fr; gap: 2px 10px; break-inside: avoid; page-break-inside: avoid; }
+    .skills dd { margin-bottom: 0; }
+    .item { margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
+    .item-head h3 { font-size: 10.4pt; }
+    .tags { margin: 3px 0 4px; }
+    .tag { padding: 1px 7px; }
+    ul { margin-top: 2px; }
+    li { margin-bottom: 1.5px; }
+    h2, .item-head { break-after: avoid; page-break-after: avoid; }
+    @page { size: A4; margin: 10mm 14mm; }
   }
-
   @media screen and (max-width: 760px) {
     .page { width: auto; margin: 0; min-height: 0; padding: 64px 18px 22px; box-shadow: none; }
     .skills { grid-template-columns: 1fr; }
@@ -112,6 +111,8 @@
 </style>
 </head>
 <body>
+<!-- PUBLIC VERSION - alias only. Safe to publish on GitHub. -->
+<div class="page">
 
   <button class="pdf-btn" type="button" onclick="window.print()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -131,75 +132,115 @@
     </div>
   </header>
 
-  <h2>Summary</h2>
-  <p>Self-taught developer who builds complete products from idea to release. I work across the full stack with JavaScript, React, Node.js and the browser, and I also make Discord bots, desktop apps and games. I have four public projects on GitHub, including a full Discord bot control panel and a canvas action RPG that runs on desktop and mobile.</p>
+  <section>
+    <h2>Summary</h2>
+    <p>Self-taught developer who builds complete products from idea to release. I work across the full stack with JavaScript, React, Node.js and the browser, and I also make Discord bots, desktop apps and games. I have four public projects on GitHub, including a full Discord bot control panel and a canvas action RPG that runs on desktop and mobile.</p>
+  </section>
 
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages</dt><dd>JavaScript (ES6+), HTML5, CSS3, SQL</dd>
-    <dt>Frontend</dt><dd>React 18, Vite, HTML5 Canvas, responsive design, custom hooks</dd>
-    <dt>Backend</dt><dd>Node.js, Express, SQLite (WAL), Discord API, OAuth2, REST, rate limiting</dd>
-    <dt>Desktop</dt><dd>Electron, Tauri</dd>
-    <dt>Tools</dt><dd>Git, GitHub, GitHub Pages, PM2, npm</dd>
-    <dt>Security</dt><dd>AES-256-GCM encryption at rest, server-side authorization, input validation</dd>
-    <dt>Spoken</dt><dd>English, Hindi, Russian</dd>
-  </dl>
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>JavaScript (ES6+), HTML5, CSS3, SQL</dd>
+      <dt>Frontend</dt>
+      <dd>React 18, Vite, HTML5 Canvas, responsive design, custom hooks</dd>
+      <dt>Backend</dt>
+      <dd>Node.js, Express, SQLite (WAL), Discord API, OAuth2, REST, rate limiting</dd>
+      <dt>Desktop</dt>
+      <dd>Electron, Tauri</dd>
+      <dt>Tools</dt>
+      <dd>Git, GitHub, GitHub Pages, PM2, npm</dd>
+      <dt>Security</dt>
+      <dd>AES-256-GCM encryption at rest, server-side authorization, input validation</dd>
+      <dt>Spoken</dt>
+      <dd>English, Hindi, Russian</dd>
+    </dl>
+  </section>
 
-  <h2>Education &amp; Training</h2>
+  <section>
+    <h2>Education &amp; Training</h2>
+    <div class="item">
+      <div class="item-head">
+        <h3>Bachelor's degree - Second year</h3>
+        <span class="meta">In progress</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <h3>Data Annotation Course</h3>
+        <span class="meta">In progress</span>
+      </div>
+      <div class="item-sub">Training in data labelling and annotation for machine learning data sets.</div>
+    </div>
+  </section>
 
-  <div class="item">
-    <div class="item-head"><h3>Bachelor's degree - Second year</h3><span class="meta">In progress</span></div>
-  </div>
+  <section>
+    <h2>Projects</h2>
 
-  <div class="item">
-    <div class="item-head"><h3>Data Annotation Course</h3><span class="meta">In progress</span></div>
-    <div class="item-sub">Training in data labelling and annotation for machine learning data sets.</div>
-  </div>
+    <div class="item">
+      <div class="item-head">
+        <h3>EazyBotz - Discord Bot Control Panel</h3>
+        <span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/EazyBotz">GitHub</a></span>
+      </div>
+      <div class="item-sub">Web dashboard and Electron desktop app that puts full control of a Discord bot in one place.</div>
+      <div class="tags">
+        <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span>
+        <span class="tag">SQLite</span><span class="tag">Electron</span><span class="tag">Discord OAuth2</span>
+      </div>
+      <ul>
+        <li>Built multi-user Discord OAuth2 login with single-use state validation and per-server permission checks on the server side.</li>
+        <li>Encrypted Discord access and refresh tokens with AES-256-GCM and stored them in SQLite; the bot token never reaches the browser.</li>
+        <li>Added rate limiting, 429 retry handling, a setup wizard, server blueprints, moderation tools, a message scheduler, tickets and giveaways.</li>
+        <li>Shipped both a standalone web panel and a packaged Electron desktop app.</li>
+      </ul>
+    </div>
 
-  <h2>Projects</h2>
+    <div class="item">
+      <div class="item-head">
+        <h3>Blob Knight - Browser Action RPG</h3>
+        <span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/blob-knight">GitHub</a> &middot; <a href="https://zixygit.github.io/blob-knight/">Play</a></span>
+      </div>
+      <div class="item-sub">A 2D action RPG written in plain JavaScript on HTML5 Canvas, with no game engine and no frameworks.</div>
+      <div class="tags">
+        <span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span>
+      </div>
+      <ul>
+        <li>Created ten levels, 12 enemy types, elite variants and 10 bosses, each with attack patterns, extra phases and counters.</li>
+        <li>Built two-hand combat, upgrades, perks, classes, artifacts, New Game+ and a daily challenge mode.</li>
+        <li>Made the game work on desktop and mobile with keyboard, gamepad and touch controls, plus procedural music and sound effects.</li>
+        <li>Published it free online with GitHub Pages and an MIT license.</li>
+      </ul>
+    </div>
 
-  <div class="item">
-    <div class="item-head"><h3>EazyBotz - Discord Bot Control Panel</h3><span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/EazyBotz">GitHub</a></span></div>
-    <div class="item-sub">Web dashboard and Electron desktop app that puts full control of a Discord bot in one place.</div>
-    <ul>
-      <li>Multi-user Discord OAuth2 login with server-side checks for server owner or "Manage Server" permission.</li>
-      <li>Bot tokens encrypted at rest with AES-256-GCM; tokens never reach the browser.</li>
-      <li>Rate limiting, 429 retry with backoff, audit log, live logs, and a one-click server setup wizard with blueprints.</li>
-      <li>Same code runs as a web panel and as an Electron desktop app.</li>
-    </ul>
-    <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Electron</span><span class="tag">Discord OAuth2</span></div>
-  </div>
+    <div class="item">
+      <div class="item-head">
+        <h3>Bookmark Manager - React Web App</h3>
+        <span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/bookmark-manager">GitHub</a> &middot; <a href="https://zixygit.github.io/bookmark-manager/">Live</a></span>
+      </div>
+      <div class="item-sub">A fast bookmark manager that runs fully in the browser with no account and no backend.</div>
+      <div class="tags">
+        <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span>
+      </div>
+      <ul>
+        <li>Organized the logic into three reusable hooks for storage, bookmark work and theme, so the parts you see stay simple.</li>
+        <li>Added live search, tag filters, duplicate detection, 5-second undo on delete, and JSON import and export.</li>
+        <li>Handled edge cases without crashes: bad URLs, full or blocked storage, missing favicons and broken import files.</li>
+      </ul>
+    </div>
 
-  <div class="item">
-    <div class="item-head"><h3>Blob Knight - Browser Action RPG</h3><span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/blob-knight">GitHub</a> &middot; <a href="https://zixygit.github.io/blob-knight/">Play</a></span></div>
-    <div class="item-sub">2D action RPG written in plain JavaScript on HTML5 Canvas, with no game engine or framework.</div>
-    <ul>
-      <li>10 levels, 12 enemy types and 10 bosses; simultaneous melee and ranged combat.</li>
-      <li>Upgrades, classes, artifacts, New Game+ and a daily challenge mode.</li>
-      <li>Keyboard, gamepad and touch controls; procedural music and sound effects.</li>
-    </ul>
-    <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span></div>
-  </div>
+    <div class="item">
+      <div class="item-head">
+        <h3>Gatekeeper - Legal Pages</h3>
+        <span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/gatekeeper">GitHub</a></span>
+      </div>
+      <div class="item-sub">Terms of service and privacy policy pages for the Gatekeeper and Killshot Discord bots.</div>
+    </div>
+  </section>
 
-  <div class="item">
-    <div class="item-head"><h3>Bookmark Manager - Browser App</h3><span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/bookmark-manager">GitHub</a> &middot; <a href="https://zixygit.github.io/bookmark-manager/">Live</a></span></div>
-    <div class="item-sub">A bookmark manager that runs fully in the browser, with no login, no backend and no setup.</div>
-    <ul>
-      <li>Live search, tag filters and duplicate warnings.</li>
-      <li>Delete with 5-second undo, JSON import and export.</li>
-      <li>Dark mode that follows the system setting, plus a manual toggle.</li>
-    </ul>
-    <div class="tags"><span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span></div>
-  </div>
+  <footer class="print-tip" style="margin-top:14px; color:var(--muted); font-size:8.5pt; text-align:center;">
+    Public copy. Open this file in a browser, press Ctrl+P, and choose "Save as PDF".
+  </footer>
 
-  <div class="item">
-    <div class="item-head"><h3>Gatekeeper - Legal Pages for Discord Bots</h3><span class="meta">Aug 2026 &middot; <a href="https://github.com/zixygit/gatekeeper">GitHub</a></span></div>
-    <div class="item-sub">Terms of service and privacy policy pages for the Gatekeeper and Killshot Discord bots, written as simple static HTML pages.</div>
-    <div class="tags"><span class="tag">HTML</span><span class="tag">Privacy</span><span class="tag">Terms</span></div>
-  </div>
-
-  <h2>Additional</h2>
-  <p>Self-taught through documentation, open-source code and personal projects. Comfortable reading unfamiliar code, debugging across client and server, and learning new tools quickly. All projects are public on <a href="https://github.com/zixygit">github.com/zixygit</a>.</p>
-
+</div>
 </body>
 </html>
