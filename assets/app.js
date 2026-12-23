@@ -1321,4 +1321,111 @@
       }).observe(box);
     }
   })();
+
+  /* 9. Rotating dotted globe for the Current projects section. */
+  (function () {
+    var canvas = document.getElementById('globe-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    var wrap = canvas.parentElement;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (/[?&]motion=1(&|$)/.test(window.location.search)) reduceMotion = false;
+
+    // Fibonacci sphere points
+    var N = 700;
+    var pts = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2;
+      var r = Math.sqrt(Math.max(0, 1 - y * y));
+      var th = golden * i;
+      pts.push({ x: Math.cos(th) * r, y: y, z: Math.sin(th) * r });
+    }
+
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0;
+    function layout() {
+      W = wrap.clientWidth; H = wrap.clientHeight;
+      if (!W || !H) return false;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H / 2;
+      R = Math.min(W, H) * 0.38;
+      return true;
+    }
+
+    var ang = 0;
+    var raf = 0;
+    function draw() {
+      if (!W) { if (!layout()) { raf = requestAnimationFrame(draw); return; } }
+      ctx.clearRect(0, 0, W, H);
+      // faint rim
+      ctx.strokeStyle = 'rgba(138, 164, 200, 0.18)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      var cosA = Math.cos(ang), sinA = Math.sin(ang);
+      // rotate around Y, slight tilt
+      var tilt = 0.35;
+      var cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+      var projected = [];
+      for (var k = 0; k < pts.length; k++) {
+        var p = pts[k];
+        // rotate Y
+        var x1 = p.x * cosA + p.z * sinA;
+        var z1 = -p.x * sinA + p.z * cosA;
+        // tilt X
+        var y2 = p.y * cosT - z1 * sinT;
+        var z2 = p.y * sinT + z1 * cosT;
+        // perspective
+        var persp = 1 / (1 + z2 * 0.35);
+        var sx = cx + x1 * R * persp;
+        var sy = cy + y2 * R * persp;
+        projected.push({ x: sx, y: sy, z: z2, p: persp });
+      }
+      // sort by z (back to front)
+      projected.sort(function (a, b) { return a.z - b.z; });
+      for (var j = 0; j < projected.length; j++) {
+        var q = projected[j];
+        var alpha = 0.25 + (q.z + 1) * 0.35;
+        if (alpha < 0.05) alpha = 0.05;
+        if (alpha > 1) alpha = 1;
+        var size = 1 + (q.z + 1) * 0.6;
+        ctx.fillStyle = 'rgba(185, 203, 227, ' + alpha + ')';
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!reduceMotion) {
+        ang += 0.004;
+        raf = requestAnimationFrame(draw);
+      }
+    }
+
+    function start() {
+      if (!layout()) return;
+      draw();
+      if (!reduceMotion && !raf) raf = requestAnimationFrame(draw);
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { if (layout()) draw(); }).observe(wrap);
+    } else {
+      window.addEventListener('resize', function () { if (layout()) draw(); });
+    }
+    // start when visible
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) start();
+        });
+      }, { threshold: 0.1 }).observe(wrap);
+    } else {
+      start();
+    }
+  })();
 })();

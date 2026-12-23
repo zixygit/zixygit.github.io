@@ -488,7 +488,10 @@
   .objective-cta p { color: var(--text); font-weight: 600; margin: 0; }
 
   /* ---------- current projects ---------- */
+  .globe-wrap { position: relative; width: 100%; max-width: 640px; height: 260px; margin: 0 auto 28px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(80% 80% at 50% 50%, #0e1622, #04060b 80%); }
+  .globe-canvas { display: block; width: 100%; height: 100%; }
   .current-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .current-card { max-width: 420px; justify-self: center; }
   .current-card {
     position: relative; display: flex; flex-direction: column; overflow: hidden;
     background: linear-gradient(160deg, var(--card-a), var(--card-b));
