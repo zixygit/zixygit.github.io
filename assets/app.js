@@ -124,7 +124,7 @@
       var vWait = 0;
       var vLast = 0;
       var vInView = false;
-      var vColors = { a: '#6c8cff', b: '#a17dff', c: '#38bdf8' };
+      var vColors = { a: '#8aa4c8', b: '#b9cbe3', c: '#5f7fa8' };
 
       function spreadFor(size) {
         var table = [{ s: 20, v: 0.2 }, { s: 50, v: 0.5 }, { s: 100, v: 1.5 }];
@@ -138,9 +138,9 @@
 
       function readColors() {
         var root = getComputedStyle(document.documentElement);
-        vColors.a = root.getPropertyValue('--accent').trim() || '#6c8cff';
-        vColors.b = root.getPropertyValue('--accent-2').trim() || '#a17dff';
-        vColors.c = root.getPropertyValue('--accent-3').trim() || '#38bdf8';
+        vColors.a = root.getPropertyValue('--accent').trim() || '#8aa4c8';
+        vColors.b = root.getPropertyValue('--accent-2').trim() || '#b9cbe3';
+        vColors.c = root.getPropertyValue('--accent-3').trim() || '#5f7fa8';
       }
 
       function fontOf() {
@@ -203,7 +203,7 @@
         vCtx.imageSmoothingEnabled = true;
         if ('fontKerning' in vCtx) vCtx.fontKerning = 'normal';
         var width = vCtx.measureText(text).width;
-        var x = 0;
+        var x = Math.max(0, Math.round((W - width) / 2));
         var y = Math.round(H / 2);
         vCtx.fillStyle = makeGradient(Math.max(1, width));
         vBounds = { left: x, right: x + width, width: width };
@@ -452,7 +452,17 @@
       }
       tick();
     }
-    window.setTimeout(type, 450);
+    // the code card sits in the About section, so start typing when it scrolls into view
+    if ('IntersectionObserver' in window) {
+      var codeIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { codeIo.disconnect(); type(); }
+        });
+      }, { threshold: 0.3 });
+      codeIo.observe(codeTarget);
+    } else {
+      window.setTimeout(type, 450);
+    }
   }
 
   /* 7. Animated shader background for the hero (dark mode only).
@@ -568,8 +578,8 @@
     gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
     var locRes = gl.getUniformLocation(prog, 'resolution');
     var locTime = gl.getUniformLocation(prog, 'time');
-    gl.uniform3f(gl.getUniformLocation(prog, 'smoke'), 0.11, 0.15, 0.32);
-    gl.uniform3f(gl.getUniformLocation(prog, 'tint'), 0.78, 0.86, 1.08);
+    gl.uniform3f(gl.getUniformLocation(prog, 'smoke'), 0.07, 0.10, 0.19);
+    gl.uniform3f(gl.getUniformLocation(prog, 'tint'), 0.62, 0.72, 0.90);
 
     var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     var raf = 0;
