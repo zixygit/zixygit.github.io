@@ -487,6 +487,44 @@
   }
   .objective-cta p { color: var(--text); font-weight: 600; margin: 0; }
 
+  /* ---------- current projects ---------- */
+  .current-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+  .current-card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: linear-gradient(160deg, var(--card-a), var(--card-b));
+    border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .current-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: var(--shadow);
+  }
+  .current-head { margin-bottom: 10px; }
+  .current-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--btn-ink); font-weight: 700; text-transform: uppercase; letter-spacing: .9px;
+    background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
+    border: 1px solid var(--btn-line); padding: 4px 10px; border-radius: 999px;
+  }
+  .current-card h3 { font-size: 18px; letter-spacing: -.01em; line-height: 1.25; margin-bottom: 6px; }
+  .current-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .current-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .current-card .tag {
+    font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px;
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+  }
+  .current-card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .current-card .links a {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .current-card .links a:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); transform: translateY(-1px); }
+  .current-card .links a svg { transition: transform .2s ease; }
+  .current-card .links a:hover svg { transform: translate(2px, -2px); }
+
   /* ---------- contact ---------- */
   .contact-box {
     /* dark panel in both themes so the ASCII trail keeps good contrast */

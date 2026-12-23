@@ -59,7 +59,7 @@
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['about', 'objectives', 'projects', 'contact'].forEach(function (id) {
+    ['about', 'objectives', 'current', 'projects', 'contact'].forEach(function (id) {
       var sec = document.getElementById(id);
       if (sec) navIo.observe(sec);
     });
