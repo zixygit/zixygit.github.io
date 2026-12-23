@@ -1,0 +1,89 @@
+/* Blob Knight play page */
+:root {
+  --bg: #0b0d13;
+  --panel: #07080d;
+  --line: #1e2537;
+  --text: #eef0f6;
+  --muted: #98a1b6;
+  --accent: #6c8cff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.play-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+
+.play-bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 56px; padding: 0 16px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.play-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: -.2px; }
+.play-brand .i { width: 17px; height: 17px; color: var(--muted); transition: transform .2s ease, color .2s ease; }
+.play-brand img { width: 26px; height: 26px; border-radius: 8px; }
+.play-brand:hover .i { color: var(--text); transform: translateX(-3px); }
+.play-title { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.play-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: #9db4ff; background: rgba(108, 140, 255, .14);
+  border: 1px solid rgba(108, 140, 255, .28); padding: 3px 9px; border-radius: 999px;
+}
+.play-back { font-size: 13.5px; font-weight: 600; color: var(--muted); transition: color .15s ease; white-space: nowrap; }
+.play-back:hover { color: var(--text); }
+
+.stage { position: relative; flex: 1 1 auto; min-height: 0; background: var(--panel); }
+.game-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--panel); }
+.stage-loader {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  background: radial-gradient(60% 90% at 50% 45%, #101526, var(--panel) 75%);
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.stage.is-ready .stage-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+.stage-loader-text { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .1px; }
+
+/* beUI Loader, dot-matrix variant: beui.dev/components/motion/loader (ported to plain CSS) */
+.loader {
+  --l-size: 46px;
+  --l-speed: 1s;
+  --l-gap: calc(var(--l-size) * .14);
+  --l-dot: calc((var(--l-size) - var(--l-gap) * 2) / 3);
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--l-dot));
+  gap: var(--l-gap);
+  color: #dbe4ff;
+}
+.loader i {
+  display: block; width: var(--l-dot); height: var(--l-dot);
+  border-radius: 50%; background: currentColor;
+  animation: loader-dot var(--l-speed) cubic-bezier(.77, 0, .175, 1) infinite;
+  animation-delay: calc(var(--d, 0) * var(--l-speed));
+}
+@keyframes loader-dot {
+  0%, 100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes loader-dot-calm {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-loader { transition: none; }
+  .play-brand .i { transition: none; }
+  .loader i { animation-name: loader-dot-calm; }
+}
+@media (max-width: 560px) {
+  .play-bar { height: 52px; padding: 0 12px; }
+  .play-back { display: none; }
+  .play-title { font-size: 14px; gap: 7px; }
+}

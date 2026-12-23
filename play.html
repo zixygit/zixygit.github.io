@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Blob Knight - Click</title>
+<meta name="description" content="Play Blob Knight, a 2D action RPG built from scratch in plain JavaScript and HTML5 Canvas, right on the Click portfolio.">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/play.css">
+</head>
+<body>
+<div class="play-page">
+  <header class="play-bar">
+    <a class="play-brand" href="index.html" aria-label="Back to the Click portfolio">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+      <img src="assets/favicon.svg" alt="" width="26" height="26">Click
+    </a>
+    <div class="play-title"><span class="play-badge">Play</span>Blob Knight</div>
+    <a class="play-back" href="index.html#projects">All projects</a>
+  </header>
+
+  <main class="stage" id="stage">
+    <iframe id="game-frame" class="game-frame" src="https://zixygit.github.io/blob-knight/" title="Blob Knight game" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="stage-loader" id="loader" role="status" aria-live="polite">
+      <span class="loader" aria-hidden="true">
+        <i style="--d:0"></i><i style="--d:.25"></i><i style="--d:.5"></i>
+        <i style="--d:.25"></i><i style="--d:.5"></i><i style="--d:.75"></i>
+        <i style="--d:.5"></i><i style="--d:.75"></i><i style="--d:1"></i>
+      </span>
+      <p class="stage-loader-text" id="loader-note">Loading Blob Knight&hellip;</p>
+    </div>
+  </main>
+</div>
+<script src="assets/play.js" defer></script>
+</body>
+</html>
