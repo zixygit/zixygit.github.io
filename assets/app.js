@@ -59,7 +59,7 @@
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['about', 'projects', 'contact'].forEach(function (id) {
+    ['about', 'objectives', 'projects', 'contact'].forEach(function (id) {
       var sec = document.getElementById(id);
       if (sec) navIo.observe(sec);
     });
@@ -456,7 +456,7 @@
     if ('IntersectionObserver' in window) {
       var codeIo = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) { codeIo.disconnect(); type(); }
+          if (entry.isIntersecting) { codeIo.disconnect(); window.setTimeout(type, 400); }
         });
       }, { threshold: 0.3 });
       codeIo.observe(codeTarget);

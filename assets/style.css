@@ -28,6 +28,8 @@
     --btn-ink: #f1f5f9;
     --btn-shine: rgba(255, 255, 255, .16);
     --btn-glow: rgba(0, 0, 0, .55);
+    --card-a: #121b2a;
+    --card-b: #0b1220;
   }
   @media (prefers-color-scheme: light) {
     :root {
@@ -52,6 +54,8 @@
       --t-punc: #667085;
       --ink-on-accent: #f1f5f9;
       --shadow: 0 24px 50px -30px rgba(15, 30, 55, .35);
+      --card-a: #ffffff;
+      --card-b: #eef2f7;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -383,7 +387,6 @@
   .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
   .about-grid p { color: var(--muted); margin-bottom: 14px; }
   .about-grid p strong { color: var(--text); font-weight: 600; }
-  .skill-box.about-skills { margin-top: 26px; }
   .skill-box {
     position: relative; overflow: hidden;
     background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 55%);
@@ -399,10 +402,11 @@
   .chip:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); color: var(--accent); transform: translateY(-2px); }
 
   /* ---------- projects ---------- */
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
   .card {
     position: relative; display: flex; flex-direction: column; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    background: linear-gradient(160deg, var(--card-a), var(--card-b));
+    border: 1px solid var(--line); border-radius: 18px;
     transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
   .card::after {
@@ -412,34 +416,35 @@
   }
   .card:hover::after { opacity: 1; }
   .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
     box-shadow: var(--shadow);
   }
-  .cover-wrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: #0b1220; }
-  .cover { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-  .card:hover .cover { transform: scale(1.05); }
-  .card-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
+  .cover-wrap { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #0b1220; }
+  .cover { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .cover { transform: scale(1.08); }
+  .cover-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%);
+  }
   .card .role {
-    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
-    font-size: 11.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .9px;
-    background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    position: absolute; top: 12px; left: 12px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--btn-ink); font-weight: 700; text-transform: uppercase; letter-spacing: .9px;
+    background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
+    border: 1px solid var(--btn-line); padding: 4px 10px; border-radius: 999px;
+    box-shadow: 0 6px 16px -8px var(--btn-glow);
   }
-  .card h3 { font-size: 22px; letter-spacing: -.02em; line-height: 1.25; transition: color .2s ease; }
+  .card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+  .card h3 { font-size: 18px; letter-spacing: -.01em; line-height: 1.25; transition: color .2s ease; }
   .card:hover h3 { color: color-mix(in srgb, var(--text) 72%, var(--accent)); }
-  .card .desc { color: var(--muted); margin: 10px 0 16px; }
-  .card ul { list-style: none; margin-bottom: 18px; }
-  .card li { position: relative; padding-left: 18px; color: var(--muted); font-size: 14.5px; margin-bottom: 7px; }
-  .card li::before {
-    content: ""; position: absolute; left: 2px; top: .58em; width: 6px; height: 6px; border-radius: 2px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .card .desc { color: var(--muted); margin: 8px 0 14px; font-size: 14.5px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .card .tag {
     font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 8px;
     background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
   }
-  .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
   .card .links a {
     display: inline-flex; align-items: center; gap: 7px;
     font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px;
@@ -456,12 +461,31 @@
   }
   .card .links a.solid:hover svg { transform: translateY(-2px); }
 
-  .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.02fr 1fr; }
-  .card.featured .cover-wrap { display: flex; align-items: center; border-bottom: 0; border-right: 1px solid var(--line); background: radial-gradient(85% 85% at 50% 45%, #1a2536, #0a111c 78%); }
-  .card.featured .cover { height: auto; padding: 18px; object-fit: contain; border-radius: 14px; }
-  .card.featured .card-body { padding: 34px 36px; }
-  .card.featured h3 { font-size: clamp(24px, 2.6vw, 30px); }
-  .card.featured .desc { font-size: 16px; }
+  /* ---------- dev strip ---------- */
+  .dev-strip { padding: 36px 0; }
+  .dev-strip .wrap { display: flex; justify-content: center; }
+  .dev-strip .code-wrap { width: 100%; max-width: 600px; }
+
+  /* ---------- objectives ---------- */
+  .objectives { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .objective {
+    position: relative; padding: 28px; border-radius: 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .objective:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: var(--shadow); }
+  .objective-icon {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); margin-bottom: 14px;
+  }
+  .objective-icon .i { width: 20px; height: 20px; }
+  .objective h3 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 6px; }
+  .objective p { color: var(--muted); }
+  .objective-cta {
+    margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    padding: 20px 24px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .objective-cta p { color: var(--text); font-weight: 600; margin: 0; }
 
   /* ---------- contact ---------- */
   .contact-box {
@@ -523,12 +547,10 @@
     .featured-grid, .agent-grid { grid-template-columns: 1fr; gap: 30px; }
     .planet-canvas { height: 360px; }
     .agent-canvas { height: 400px; }
-    .card.featured { grid-template-columns: 1fr; }
-    .card.featured .cover-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
-    .card.featured .cover { padding: 10px; }
   }
   @media (max-width: 760px) {
-    .projects, .about-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .objectives { grid-template-columns: 1fr; }
     .nav-links { gap: 16px; font-size: 13px; }
     .nav-links a:not(.nav-cta) { display: none; }
     header.hero { padding: 56px 0 52px; }
@@ -536,7 +558,6 @@
     .featured, .agent { padding: 56px 0; }
     .planet-canvas { height: 280px; }
     .agent-canvas { height: 340px; }
-    .card.featured .card-body { padding: 26px; }
     .contact-box { padding: 30px 22px; }
     .insta-card { gap: 14px; padding: 12px 16px 12px 12px; }
     .insta-qr { width: 96px; }

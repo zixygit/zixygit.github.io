@@ -22,6 +22,7 @@
     <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28">Click</a>
     <div class="nav-links">
       <a href="#about" data-nav="about">About</a>
+      <a href="#objectives" data-nav="objectives">Objectives</a>
       <a href="#projects" data-nav="projects">Projects</a>
       <a href="#contact" data-nav="contact">Contact</a>
       <a class="nav-cta" href="resume-public.html">Resume</a>
@@ -66,6 +67,23 @@
     </div>
   </div>
 </div>
+
+<section class="dev-strip" aria-label="Developer code card">
+  <div class="wrap">
+    <div class="code-wrap">
+      <div class="code-card">
+        <div class="code-bar"><i></i><i></i><i></i><em>developer.js</em></div>
+<pre><code id="code-target"><span class="k">const</span> developer = {
+  <span class="p">name</span>: <span class="s">"Click"</span>,
+  <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
+  <span class="p">stack</span>: [<span class="s">"JS"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>],
+  <span class="p">also</span>: [<span class="s">"Canvas"</span>, <span class="s">"Electron"</span>, <span class="s">"Tauri"</span>],
+  <span class="p">ships</span>: <span class="n">true</span>
+};<span class="caret" id="code-caret"></span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="featured" class="featured" aria-labelledby="featured-title">
   <div class="wrap featured-grid">
@@ -119,35 +137,53 @@
         <p>I'm <strong>Click</strong>, a 19-year-old self-taught developer who learns by shipping real software and putting it online.</p>
         <p>Most of my work sits where backend tooling meets interactive frontends &mdash; from encrypted Discord bot dashboards in Node and Electron to action RPGs built in raw HTML5 Canvas. I keep dependencies small, architecture clean, and edge cases like auth, rate limits, and security handled properly from day one.</p>
       </div>
-      <div class="code-wrap reveal" style="--i:1" aria-hidden="true">
-        <div class="code-card">
-          <div class="code-bar"><i></i><i></i><i></i><em>developer.js</em></div>
-<pre><code id="code-target"><span class="k">const</span> developer = {
-  <span class="p">name</span>: <span class="s">"Click"</span>,
-  <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
-  <span class="p">stack</span>: [<span class="s">"JS"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>],
-  <span class="p">also</span>: [<span class="s">"Canvas"</span>, <span class="s">"Electron"</span>, <span class="s">"Tauri"</span>],
-  <span class="p">ships</span>: <span class="n">true</span>
-};<span class="caret" id="code-caret"></span></code></pre>
+      <div class="skill-box reveal" style="--i:1">
+        <h3>Skills</h3>
+        <div class="chips">
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Express</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">HTML5 Canvas</span>
+          <span class="chip">Vite</span>
+          <span class="chip">Electron</span>
+          <span class="chip">Tauri</span>
+          <span class="chip">Discord API</span>
+          <span class="chip">OAuth2</span>
+          <span class="chip">Git</span>
         </div>
       </div>
     </div>
-    <div class="skill-box about-skills reveal" style="--i:1">
-      <h3>Skills</h3>
-      <div class="chips">
-        <span class="chip">JavaScript</span>
-        <span class="chip">React</span>
-        <span class="chip">Node.js</span>
-        <span class="chip">Express</span>
-        <span class="chip">SQLite</span>
-        <span class="chip">HTML5 Canvas</span>
-        <span class="chip">Vite</span>
-        <span class="chip">Electron</span>
-        <span class="chip">Tauri</span>
-        <span class="chip">Discord API</span>
-        <span class="chip">OAuth2</span>
-        <span class="chip">Git</span>
-      </div>
+  </div>
+</section>
+
+<section id="objectives">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Objectives</div>
+      <h2>What I'm aiming for</h2>
+      <p>Two goals I'm working toward right now.</p>
+    </div>
+    <div class="objectives">
+      <article class="objective reveal" style="--i:0">
+        <div class="objective-icon">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <h3>Get a job</h3>
+        <p>Land a developer role where I can ship real products and grow with a team.</p>
+      </article>
+      <article class="objective reveal" style="--i:1">
+        <div class="objective-icon">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/><path d="M2 12a10 10 0 0 1 20 0 4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
+        </div>
+        <h3>Build a game</h3>
+        <p>Ship a complete, polished game from scratch and get it into players' hands.</p>
+      </article>
+    </div>
+    <div class="objective-cta reveal" style="--i:2">
+      <p>Looking to work together or hire?</p>
+      <a class="btn primary" href="#contact">Contact me</a>
     </div>
   </div>
 </section>
@@ -162,23 +198,18 @@
 
     <div class="projects">
 
-      <article class="card featured reveal" style="--i:0">
+      <article class="card reveal" style="--i:0">
         <div class="cover-wrap">
           <img class="cover" src="assets/eazybotz.svg" alt="Illustration of the EazyBotz control panel dashboard" width="800" height="500">
-        </div>
-        <div class="card-body">
+          <div class="cover-overlay" aria-hidden="true"></div>
           <div class="role">
-            <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            <svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
             Web &amp; Desktop App
           </div>
+        </div>
+        <div class="card-body">
           <h3>EazyBotz - Discord Bot Control Panel</h3>
           <p class="desc">Paste a Discord bot token and get a complete management dashboard &mdash; servers, moderation, scheduled messages, tickets, and setup blueprints, with zero boilerplate.</p>
-          <ul>
-            <li>Multi-user Discord OAuth2 login with server-side owner and "Manage Server" permission checks.</li>
-            <li>AES-256-GCM encryption at rest; bot tokens never touch the browser.</li>
-            <li>Built-in rate limiting, 429 retry backoff, live logs, audit trail, and one-click server blueprints.</li>
-            <li>Single codebase running as both a web panel and an Electron desktop app.</li>
-          </ul>
           <div class="tags">
             <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Electron</span>
           </div>
@@ -190,22 +221,18 @@
         </div>
       </article>
 
-      <article class="card reveal" style="--i:0">
+      <article class="card reveal" style="--i:1">
         <div class="cover-wrap">
           <img class="cover" src="assets/blob-knight-title.webp" alt="Blob Knight title screen: pixel-style title text on a dark green grid with a glowing blue slime and two green enemies" width="1218" height="686" loading="lazy">
-        </div>
-        <div class="card-body">
+          <div class="cover-overlay" aria-hidden="true"></div>
           <div class="role">
-            <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+            <svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
             Browser Game
           </div>
+        </div>
+        <div class="card-body">
           <h3>Blob Knight</h3>
           <p class="desc">A 2D action RPG built from scratch in plain JavaScript and HTML5 Canvas &mdash; no engine, no framework. Slash with a sword and fire ranged attacks at the same time.</p>
-          <ul>
-            <li>10 levels, 12 enemy types, and 10 distinct boss fights.</li>
-            <li>Playable classes, upgrades, artifacts, New Game+, and daily challenges.</li>
-            <li>Keyboard, gamepad, and touch controls paired with procedural music and SFX.</li>
-          </ul>
           <div class="tags">
             <span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span>
           </div>
@@ -220,22 +247,18 @@
         </div>
       </article>
 
-      <article class="card reveal" style="--i:1">
+      <article class="card reveal" style="--i:2">
         <div class="cover-wrap">
           <img class="cover" src="assets/bookmark-manager.svg" alt="Illustration of the Bookmark Manager app with bookmark cards and a search bar" width="800" height="500" loading="lazy">
-        </div>
-        <div class="card-body">
+          <div class="cover-overlay" aria-hidden="true"></div>
           <div class="role">
-            <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+            <svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
             Web App
           </div>
+        </div>
+        <div class="card-body">
           <h3>Bookmark Manager</h3>
           <p class="desc">A fast, local-first bookmark manager that runs entirely in your browser. No accounts, no backend, no setup &mdash; your data stays on your machine.</p>
-          <ul>
-            <li>Instant search, tag filtering, and automatic duplicate detection.</li>
-            <li>5-second undo on delete, plus one-click JSON import and export.</li>
-            <li>System-synced dark mode with a manual theme toggle.</li>
-          </ul>
           <div class="tags">
             <span class="tag">React</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span>
           </div>
