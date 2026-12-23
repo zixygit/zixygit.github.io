@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Click Himself - Developer Portfolio</title>
-<meta name="description" content="Portfolio of Click Himself, a full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js and HTML5 Canvas.">
+<title>Click - Developer Portfolio</title>
+<meta name="description" content="Portfolio of Click, a full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js, Electron and HTML5 Canvas.">
 <meta name="theme-color" content="#0b0d13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="Click Himself - Developer Portfolio">
-<meta property="og:description" content="Full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js and HTML5 Canvas.">
+<meta property="og:title" content="Click - Developer Portfolio">
+<meta property="og:description" content="Full-stack developer building Discord tools, web apps and games with JavaScript, React, Node.js, Electron and HTML5 Canvas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zixygit.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28">Click Himself</a>
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28">Click</a>
     <div class="nav-links">
       <a href="#about" data-nav="about">About</a>
       <a href="#projects" data-nav="projects">Projects</a>
@@ -30,15 +30,17 @@
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="hero-shader" class="hero-shader" aria-hidden="true"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
         <div class="eyebrow hero-up" style="--d:0ms"><span class="dot"></span>Full-Stack Developer</div>
-        <h1 class="hero-up" style="--d:80ms">I build complete products from <span class="grad">idea to release.</span></h1>
-        <p class="lead hero-up" style="--d:160ms">Self-taught developer working with JavaScript, React, Node.js and the browser. I make Discord tools, web apps and games that people can open and use right away.</p>
+        <h1 class="hero-up" style="--d:80ms">I build Discord tools, web apps, and games <span class="grad vapour-line" data-vapour-texts="from scratch.|that ship.|people use.">from scratch.</span></h1>
+        <p class="lead hero-up" style="--d:160ms">Self-taught developer working with JavaScript, React, Node.js, Electron, and HTML5 Canvas. Lightweight code, real utility, zero bloat &mdash; software people can open and use right away.</p>
         <div class="hero-actions hero-up" style="--d:240ms">
-          <a class="btn primary" href="#projects">View my work
+          <a class="btn primary" href="#projects">View projects
             <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn" href="https://github.com/zixygit" target="_blank" rel="noopener">GitHub
@@ -50,63 +52,95 @@
         </div>
       </div>
 
-      <div class="code-wrap hero-up" style="--d:220ms" aria-hidden="true">
-        <div class="code-card">
-          <div class="code-bar"><i></i><i></i><i></i><em>developer.js</em></div>
+      <div class="hero-side">
+        <div class="code-wrap hero-up" style="--d:220ms" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-bar"><i></i><i></i><i></i><em>developer.js</em></div>
 <pre><code id="code-target"><span class="k">const</span> developer = {
-  <span class="p">name</span>: <span class="s">"Click Himself"</span>,
+  <span class="p">name</span>: <span class="s">"Click"</span>,
   <span class="p">role</span>: <span class="s">"Full-Stack Developer"</span>,
   <span class="p">stack</span>: [<span class="s">"JS"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>],
   <span class="p">also</span>: [<span class="s">"Canvas"</span>, <span class="s">"Electron"</span>, <span class="s">"Tauri"</span>],
   <span class="p">ships</span>: <span class="n">true</span>
 };<span class="caret" id="code-caret"></span></code></pre>
+          </div>
+        </div>
+
+        <div class="shot-wrap hero-up" style="--d:300ms">
+          <figure class="shot-card">
+            <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><em>blob-knight</em></div>
+            <a href="https://zixygit.github.io/blob-knight/" target="_blank" rel="noopener" aria-label="Play Blob Knight in the browser">
+              <img src="assets/blob-knight-art.jpg" alt="Blob Knight key art: a blue slime knight with a silver sword and round shield faces green goblin slimes in an enchanted forest with a glowing purple portal" width="1392" height="752">
+            </a>
+          </figure>
+          <p class="shot-cap">Blob Knight &mdash; <a href="https://zixygit.github.io/blob-knight/" target="_blank" rel="noopener">play it now</a></p>
         </div>
       </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat hero-up" style="--d:320ms"><b data-count="4">4</b><span>public projects</span></div>
-      <div class="stat hero-up" style="--d:380ms"><b data-count="2">2</b><span>live web demos</span></div>
-      <div class="stat hero-up" style="--d:440ms"><b data-count="6">6</b><span>open-source stars</span></div>
-      <div class="stat hero-up" style="--d:500ms"><b data-count="3">3</b><span>platforms: web, desktop, mobile</span></div>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-label="Tools and skills I use">
-  <div class="ticker-track">
-    <div class="ticker-group">
-      <span class="ticker-item">JavaScript</span><span class="ticker-item">React 18</span><span class="ticker-item">Node.js</span><span class="ticker-item">Express</span><span class="ticker-item">SQLite</span><span class="ticker-item">HTML5 Canvas</span><span class="ticker-item">Electron</span><span class="ticker-item">Tauri</span><span class="ticker-item">Vite</span><span class="ticker-item">Discord API</span><span class="ticker-item">OAuth2</span><span class="ticker-item">Git</span>
+<section id="featured" class="featured" aria-labelledby="featured-title">
+  <div class="wrap featured-grid">
+    <div class="featured-copy reveal">
+      <div class="kicker">Featured build</div>
+      <h2 id="featured-title">One panel for every Discord bot.</h2>
+      <p>EazyBotz turns a bot token into a full control panel &mdash; servers, moderation, scheduled messages, tickets and setup blueprints, in one place.</p>
+      <div class="featured-actions">
+        <a class="btn primary" href="https://github.com/zixygit/EazyBotz" target="_blank" rel="noopener">View code
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+        </a>
+        <a class="btn" href="#projects">All projects</a>
+      </div>
     </div>
-    <div class="ticker-group" aria-hidden="true">
-      <span class="ticker-item">JavaScript</span><span class="ticker-item">React 18</span><span class="ticker-item">Node.js</span><span class="ticker-item">Express</span><span class="ticker-item">SQLite</span><span class="ticker-item">HTML5 Canvas</span><span class="ticker-item">Electron</span><span class="ticker-item">Tauri</span><span class="ticker-item">Vite</span><span class="ticker-item">Discord API</span><span class="ticker-item">OAuth2</span><span class="ticker-item">Git</span>
+    <div class="planet-wrap reveal" style="--i:1">
+      <canvas id="planet-canvas" class="planet-canvas" role="img" aria-label="A pale, cratered planet circled by a tilted belt of drifting rocks and dust"></canvas>
     </div>
   </div>
-</div>
+</section>
+
+<section id="agent" class="agent" aria-labelledby="agent-title">
+  <div class="wrap agent-grid">
+    <div class="agent-copy reveal">
+      <div class="kicker">Process</div>
+      <h2 id="agent-title">From idea to release, step by step.</h2>
+      <p>Every build follows the same loop: listen, research, review, analyse, ship. Pick a state to see the agent at work.</p>
+      <div class="agent-states" role="group" aria-label="Agent state">
+        <button type="button" class="state-chip" data-agent-state="idle" aria-pressed="true">Idle</button>
+        <button type="button" class="state-chip" data-agent-state="listening" aria-pressed="false">Listening</button>
+        <button type="button" class="state-chip" data-agent-state="thinking" aria-pressed="false">Thinking</button>
+        <button type="button" class="state-chip" data-agent-state="voice" aria-pressed="false">Voice</button>
+        <button type="button" class="state-chip" data-agent-state="research" aria-pressed="false">Research</button>
+        <button type="button" class="state-chip" data-agent-state="review" aria-pressed="false">Review</button>
+        <button type="button" class="state-chip" data-agent-state="analyse" aria-pressed="false">Analyse</button>
+      </div>
+    </div>
+    <div class="agent-stage reveal" style="--i:1">
+      <canvas id="agent-canvas" class="agent-canvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
 
 <section id="about">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">About</div>
-      <h2>About me</h2>
+      <h2>About Click</h2>
     </div>
     <div class="about-grid">
       <div class="reveal">
-        <p>I am <strong>Click Himself</strong>, a 19-year-old developer with an interest in almost every field of work. I learn by building real things and putting them online.</p>
-        <p>My work covers three areas: <strong>Discord tools</strong> such as the EazyBotz control panel, <strong>web apps</strong> like Bookmark Manager, and <strong>games</strong> like Blob Knight. I like to keep my code light: few dependencies, clear structure, and careful handling of errors and security.</p>
-        <p>I work with the Discord API, OAuth2 login, SQLite databases, encrypted tokens, React hooks, HTML5 Canvas and desktop apps with Electron and Tauri.</p>
+        <p>I'm <strong>Click</strong>, a 19-year-old self-taught developer who learns by shipping real software and putting it online.</p>
+        <p>Most of my work sits where backend tooling meets interactive frontends &mdash; from encrypted Discord bot dashboards in Node and Electron to action RPGs built in raw HTML5 Canvas. I keep dependencies small, architecture clean, and edge cases like auth, rate limits, and security handled properly from day one.</p>
       </div>
       <div class="skill-box reveal" style="--i:1">
         <h3>Skills</h3>
         <div class="chips">
           <span class="chip">JavaScript</span>
-          <span class="chip">React 18</span>
+          <span class="chip">React</span>
           <span class="chip">Node.js</span>
           <span class="chip">Express</span>
-          <span class="chip">HTML5</span>
-          <span class="chip">CSS3</span>
-          <span class="chip">Canvas</span>
           <span class="chip">SQLite</span>
+          <span class="chip">HTML5 Canvas</span>
           <span class="chip">Vite</span>
           <span class="chip">Electron</span>
           <span class="chip">Tauri</span>
@@ -123,8 +157,8 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Work</div>
-      <h2>Projects</h2>
-      <p>Each project below is public on GitHub. Two of them have live demos you can open now.</p>
+      <h2>Selected projects</h2>
+      <p>Three open-source builds on GitHub &mdash; two live in the browser.</p>
     </div>
 
     <div class="projects">
@@ -136,15 +170,15 @@
         <div class="card-body">
           <div class="role">
             <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
-            Web App &amp; Desktop App
+            Web &amp; Desktop App
           </div>
           <h3>EazyBotz - Discord Bot Control Panel</h3>
-          <p class="desc">Paste your Discord bot token, and a full control panel opens. Manage servers, moderation, messages, schedules, tickets and more from one dashboard, with no code.</p>
+          <p class="desc">Paste a Discord bot token and get a complete management dashboard &mdash; servers, moderation, scheduled messages, tickets, and setup blueprints, with zero boilerplate.</p>
           <ul>
-            <li>Multi-user Discord OAuth2 login with server-side checks for server owner or "Manage Server" permission.</li>
-            <li>Tokens encrypted at rest with AES-256-GCM; the bot token never reaches the browser.</li>
-            <li>Rate limiting, 429 retry with backoff, audit log, live logs and a one-click server setup wizard with blueprints.</li>
-            <li>Same code runs as a web panel and as an Electron desktop app.</li>
+            <li>Multi-user Discord OAuth2 login with server-side owner and "Manage Server" permission checks.</li>
+            <li>AES-256-GCM encryption at rest; bot tokens never touch the browser.</li>
+            <li>Built-in rate limiting, 429 retry backoff, live logs, audit trail, and one-click server blueprints.</li>
+            <li>Single codebase running as both a web panel and an Electron desktop app.</li>
           </ul>
           <div class="tags">
             <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Electron</span>
@@ -167,14 +201,14 @@
             Browser Game
           </div>
           <h3>Blob Knight</h3>
-          <p class="desc">A 2D action RPG made with plain JavaScript and HTML5 Canvas. No game engine, no framework. Swing a sword and fire a ranged weapon at the same time.</p>
+          <p class="desc">A 2D action RPG built from scratch in plain JavaScript and HTML5 Canvas &mdash; no engine, no framework. Slash with a sword and fire ranged attacks at the same time.</p>
           <ul>
-            <li>10 levels, 12 enemy types and 10 bosses.</li>
-            <li>Upgrades, classes, artifacts, New Game+ and daily challenge.</li>
-            <li>Keyboard, gamepad and touch controls; procedural music and sound.</li>
+            <li>10 levels, 12 enemy types, and 10 distinct boss fights.</li>
+            <li>Playable classes, upgrades, artifacts, New Game+, and daily challenges.</li>
+            <li>Keyboard, gamepad, and touch controls paired with procedural music and SFX.</li>
           </ul>
           <div class="tags">
-            <span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span>
+            <span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">Vite</span><span class="tag">Tauri</span>
           </div>
           <div class="links">
             <a class="solid" href="https://zixygit.github.io/blob-knight/" target="_blank" rel="noopener">Play now
@@ -197,46 +231,20 @@
             Web App
           </div>
           <h3>Bookmark Manager</h3>
-          <p class="desc">A clean bookmark manager that runs fully in your browser. No login, no backend, no setup. Your bookmarks stay in your browser storage.</p>
+          <p class="desc">A fast, local-first bookmark manager that runs entirely in your browser. No accounts, no backend, no setup &mdash; your data stays on your machine.</p>
           <ul>
-            <li>Live search, tag filters and duplicate warnings.</li>
-            <li>Delete with 5-second undo, JSON import and export.</li>
-            <li>Dark mode that follows your system, plus a manual toggle.</li>
+            <li>Instant search, tag filtering, and automatic duplicate detection.</li>
+            <li>5-second undo on delete, plus one-click JSON import and export.</li>
+            <li>System-synced dark mode with a manual theme toggle.</li>
           </ul>
           <div class="tags">
-            <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span>
+            <span class="tag">React</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">localStorage</span>
           </div>
           <div class="links">
             <a class="solid" href="https://zixygit.github.io/bookmark-manager/" target="_blank" rel="noopener">Open demo
               <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
             </a>
             <a href="https://github.com/zixygit/bookmark-manager" target="_blank" rel="noopener">View code
-              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card reveal" style="--i:0">
-        <div class="cover-wrap">
-          <img class="cover" src="assets/gatekeeper.svg" alt="Illustration of a shield with a padlock over document pages" width="800" height="500" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="role">
-            <svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
-            Legal Pages
-          </div>
-          <h3>Gatekeeper</h3>
-          <p class="desc">Terms of service and privacy policy pages for the Gatekeeper and Killshot Discord bots. Simple, clear HTML pages that explain how the bots handle user data.</p>
-          <ul>
-            <li>Privacy policy and terms of service for two bots.</li>
-            <li>Static HTML, easy to update and host.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">HTML</span><span class="tag">Privacy</span><span class="tag">Terms</span>
-          </div>
-          <div class="links">
-            <a class="solid" href="https://github.com/zixygit/gatekeeper" target="_blank" rel="noopener">View code
               <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
             </a>
           </div>
@@ -250,27 +258,42 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact-box reveal">
-      <div>
-        <div class="kicker">Contact</div>
-        <h2>Let's work together</h2>
-        <p>Send me a message on GitHub or join my Discord server.</p>
+      <canvas id="ascii-canvas" class="ascii-canvas" aria-hidden="true"></canvas>
+      <div class="contact-main">
+        <div class="contact-copy">
+          <div class="kicker">Contact</div>
+          <h2>Let's build something.</h2>
+          <p>Open to freelance projects, collaborations, and developer roles. Reach out by email or find me on Discord and GitHub.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:vt98112@gmail.com">Email me
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/zixygit" target="_blank" rel="noopener">GitHub
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </a>
+          <a class="btn" href="https://discord.gg/kpbFXnnyyx" target="_blank" rel="noopener">Discord
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.2-.6L4 20l1-4.2a8.2 8.2 0 0 1-1-4.3A8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a class="btn primary" href="https://github.com/zixygit" target="_blank" rel="noopener">GitHub
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-        </a>
-        <a class="btn" href="https://discord.gg/DA52A4Ez5f" target="_blank" rel="noopener">Join my Discord
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.2-.6L4 20l1-4.2a8.2 8.2 0 0 1-1-4.3A8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/></svg>
-        </a>
-      </div>
+    </div>
+    <div class="insta-row reveal">
+      <a class="insta-card" href="https://instagram.com/normal.click" target="_blank" rel="noopener" aria-label="Follow @normal.click on Instagram">
+        <span class="insta-qr"><img src="assets/instagram-qr.png" alt="Instagram QR code for @normal.click" width="1400" height="540" loading="lazy"></span>
+        <span class="insta-meta">
+          <span class="kicker">Instagram</span>
+          <strong>@normal.click</strong>
+          <span class="insta-hint">Scan the QR code or open the profile to follow along.</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span class="foot-brand"><img src="assets/favicon.svg" alt="" width="20" height="20">&copy; 2026 Click Himself</span>
-    <span>Built with plain HTML, CSS and a little JavaScript</span>
+    <span class="foot-brand"><img src="assets/favicon.svg" alt="" width="20" height="20">&copy; 2026 Click &mdash; Built with plain HTML, CSS, and a little JavaScript.</span>
   </div>
 </footer>
 
